@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #b7c5c1;
+    --ink: #111111;
+    --accent-yellow: #ffdf80;
+    --surface-dark: #161c1a;
+  }
+
+  html {
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    background-color: #b7c5c1;
+    color: #111111;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #b7c5c1;
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+}
+
+.nb-card {
+  border: 3px solid #111111;
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 #111111;
+}
+
+.nb-card-sm {
+  border: 3px solid #111111;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 #111111;
+}
+
+.nb-btn {
+  border: 3px solid #111111;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 #111111;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nb-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #111111;
+}
+
+.nb-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nb-btn,
+  .nb-btn:hover,
+  .nb-btn:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Hide horizontal scrollbar smoothly on mobile snap carousels while keeping swipe natural */
+.snap-scroll-row {
+  scrollbar-width: none;
+}
+.snap-scroll-row::-webkit-scrollbar {
+  display: none;
+}
